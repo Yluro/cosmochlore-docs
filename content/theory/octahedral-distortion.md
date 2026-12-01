@@ -5,10 +5,11 @@ tags:
 ---
 
 Given a six-coordinate centre, the octahedral distortion parameters are calculated from the bond distances and the
-angles between the centre and its six ligands. Each one is a deviation from the perfect octahedron, so all of them
-are $0$ for an ideal $O_h$ geometry. Most of them come from the spin-crossover literature, where they are used to
-follow the change in the coordination sphere between spin states; $\zeta$, $\Sigma$ and $\Theta$ are collected in
-Collet and Guionneau [@collet_structural_2018].
+angles between the centre and its six ligands. 
+
+Each parameter is a deviation from the perfect octahedron, so all of them are $0$ for an ideal $O_h$ geometry. 
+Most of them come from the spin-crossover literature, where they are used to follow the change in the coordination 
+sphere between spin states.
 
 | Parameter         | Meaning                                                                                                                                                            | Reference                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
@@ -19,11 +20,8 @@ Collet and Guionneau [@collet_structural_2018].
 | $\Theta$          | Face-twisting distortion                                                     | [@marchivie_photo-induced_2005]; implementation as in [@ketkaew_octadist_2021] |
 | $\tau$            | Trans-angle distortion.                                                                                                                                            | Introduced in Cosmochlore.                                         |
 | $\mu$             | Norm of the mean ligand vector: a measure of how far the centre sits from the ligands' vector centroid.                                                            | Introduced in Cosmochlore.                                         |
-| Volume            | Volume of the coordination polyhedron, in Å³. It is found by decomposing its eight triangular faces into tetrahedra with the ligand centroid as their common apex. | n/a                                                                |
+| Volume            | Volume of the coordination polyhedron. | n/a                                                                |
 
-$\tau$ and $\mu$ are metrics introduced in Cosmochlore.
-
-Additionally, with `--full`, `odis` runs [[cshm|`cshm`]] against the ideal octahedron/trigonal prism and [[csom|`csom`]] against the point groups most commonly seen in octahedral distortions.
 
 ## Bond lengths
 

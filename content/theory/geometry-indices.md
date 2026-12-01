@@ -4,12 +4,12 @@ tags:
   - theory
 ---
 
-The geometry indices ($\tau$) are structural parameters that indicate which geometry a coordination centre is taking, from the ligand–centre–ligand angles alone, so bond lengths play no part.
+The geometry indices ($\tau$) are structural parameters calculated only from ligand–centre–ligand angles 
+that indicate the geometry of a coordination centre.
 
-They are calculated by [[gidx|gidx]]. The coordination number is the number of ligands in the file (any other count is an error): four ligands give τ4 and τ4′, five give τ5, six give τ6 and τ6′, and eight give τ8 and τ8′. The angles each index is built from are reported too.
+They are calculated by [[gidx|gidx]]: four ligands give τ4 and τ4′, five give τ5, six give τ6 and τ6′, 
+and eight give τ8 and τ8′.
 
->[!note]
-> The indices are only dependant on angles, so shapes that share their largest angles share their index.
 
 ## Four and five ligands
 
@@ -41,6 +41,10 @@ $$
 \tau_6 = \frac{3 \times 180^\circ - (\alpha_1 + \alpha_2 + \alpha_3)}{180^\circ}
 $$
 
+> [!note] Trigonal prism
+> The uniform trigonal prism (all edges equal) has trans angles of 135.58°, so its τ6 is 0.740.
+> The 0.75 quoted in the paper is for trans angles of exactly 135°.
+
 **τ<sub>6</sub>′** is Cosmochlore's own complement to τ<sub>6</sub>. It uses the five smallest of the 15 ligand–centre–ligand angles, $\gamma_1 \le \dots \le \gamma_5$, which may share a ligand. It is 0 for an octahedron (cis angles of 90°), 0.456 for the equal-edge trigonal prism and 1 for a pentagonal pyramid (base angles of 72°). It measures how tightly the ligands pack, so it also grows for chelates with small bite angles, and it can exceed 1 (a planar hexagon gives 1.667).
 
 $$
@@ -48,12 +52,10 @@ $$
 $$
 
 > [!note] Pentagonal pyramid
-> The paper quotes $\tau_6 = 1.00$ for a pentagonal pyramid, but it gets there by summing the five angles between adjacent base vectors (5 × 72° = 360°) instead of three trans angles. `gidx` takes three trans angles for $\tau_6$, so the ideal pentagonal pyramid, whose trans angles are 144°, 144° and 90°, reads 0.900 there and 1.000 in $\tau_6'$, which uses those five base angles.
-
->[!note]
->The uniform trigonal prism (all edges equal) has trans angles of 135.58°, so its τ6 is 0.740. 
->The 0.75 quoted in the paper is for trans angles of exactly 135°.
-
+> The paper quotes $\tau_6 = 1.00$ for a pentagonal pyramid, but it gets there by summing the five angles between 
+> adjacent base vectors (5 × 72° = 360°) instead of three trans angles. `gidx` takes three trans angles for $\tau_6$, 
+> so the ideal pentagonal pyramid, whose trans angles are 144°, 144° and 90°, reads 0.900 there and 1.000 in $\tau_6'$,
+> which uses those five base angles.
 
 ## Eight ligands
 
@@ -69,7 +71,13 @@ $$
 \tau_8' = 1 - \frac{|180^\circ - (\delta_A + \delta_B)|}{180^\circ - 2 \times 65.53^\circ}
 $$
 
-The paper's $\Delta = \tau_8' - \tau_8$ (`cube_delta`) is output too, with the larger τ<sub>8</sub> of the two faces: it is 1 for a cube and 0 for the ideal dodecahedron and antiprism.
+The paper also reports the difference of both indices:
+
+$$
+\Delta = \tau_8' - \tau_8
+$$
+
+which ranges from 1 for the cube to 0 for the ideal trigonal dodecahedron and square antiprism.
 
 >[!warning]
 >τ8 and τ8′ are defined for the dodecahedron, antiprism, cube and bicapped-prism family. For other eight-vertex shapes τ8′ can be negative (`ETBPY-8`: −0.533) or undefined: a plane through the centre and two exactly opposite ligands does not exist, and `gidx` reports an error (`JGBF-8`, `HBPY-8`).

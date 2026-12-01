@@ -8,12 +8,12 @@ tags:
 
 Precompiled binaries for the most common operating systems are available on the [releases page](https://github.com/Yluro/cosmochlore/releases).
 
-| Platform              | Archive                                       |
-| --------------------- | --------------------------------------------- |
-| Windows (x86_64)      | `cosmochlore-x86_64-pc-windows-msvc.zip`      |
-| macOS (Apple Silicon) | `cosmochlore-aarch64-apple-darwin.tar.gz`     |
-| macOS (Intel)         | `cosmochlore-x86_64-apple-darwin.tar.gz`      |
-| Linux (x86_64)        | `cosmochlore-x86_64-unknown-linux-gnu.tar.gz` |
+| Platform              | File                                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows (x86_64)      | [`cosmochlore-x86_64-pc-windows-msvc.zip`](https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-pc-windows-msvc.zip)           |
+| macOS (Apple Silicon) | [`cosmochlore-aarch64-apple-darwin.tar.gz`](https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-aarch64-apple-darwin.tar.gz)         |
+| macOS (Intel)         | [`cosmochlore-x86_64-apple-darwin.tar.gz`](https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-apple-darwin.tar.gz)           |
+| Linux (x86_64)        | [`cosmochlore-x86_64-unknown-linux-gnu.tar.gz`](https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-unknown-linux-gnu.tar.gz) |
 
 Each archive contains a single executable. Put it in a folder on your system `PATH` so you can call `cosmochlore` from anywhere.
 
@@ -27,46 +27,9 @@ Each archive contains a single executable. Put it in a folder on your system `PA
    3. Click **OK** in every dialog.
 4. Open a **new** terminal so it picks up the updated `PATH`.
 
-Or do it all from PowerShell:
-
-```powershell
-$dir = "$env:LOCALAPPDATA\Programs\cosmochlore"
-New-Item -ItemType Directory -Force $dir | Out-Null
-$tmp = Join-Path $env:TEMP "cosmochlore-install"
-Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory $tmp | Out-Null
-Invoke-WebRequest https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-pc-windows-msvc.zip -OutFile "$tmp\cosmochlore.zip"
-Expand-Archive "$tmp\cosmochlore.zip" -DestinationPath $tmp
-Copy-Item "$tmp\cosmochlore.exe" $dir -Force   # replaces an older install, if any
-Remove-Item $tmp -Recurse -Force
-
-$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-$entries = $userPath -split ";" | Where-Object { $_ }
-if ($entries -notcontains $dir) {
-    [Environment]::SetEnvironmentVariable("Path", (($entries + $dir) -join ";"), "User")
-}
-```
-
->[!comment] Installation Folder
-> The previous script installs cosmochlore.exe into %APPDATA%\Local\Programs\cosmochlore
-
 ### macOS
 
-Pick the archive that matches your Mac: `aarch64` for Apple Silicon (M1 and newer), `x86_64` for Intel. Run `uname -m` if you are not sure (`arm64` means Apple Silicon).
-
-```bash
-curl -LO https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-aarch64-apple-darwin.tar.gz
-tar -xzf cosmochlore-aarch64-apple-darwin.tar.gz
-mkdir -p ~/.local/bin
-mv cosmochlore ~/.local/bin/
-```
-
-Add `~/.local/bin` to your `PATH` if it is not there yet. The default shell on macOS is zsh:
-
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
-```
+Pick the archive that matches your Mac: `aarch64` for Apple Silicon (M1 and newer), `x86_64` for Intel. Run `uname -m` if you are not sure (`arm64` means Apple Silicon). Extract it, move `cosmochlore` to `~/.local/bin` and add that folder to your `PATH`.
 
 > [!warning] Gatekeeper
 > If you downloaded the archive with a browser, macOS may block the binary because it is not signed ("cannot be opened because the developer cannot be verified"). Remove the quarantine flag:
@@ -77,25 +40,117 @@ source ~/.zshrc
 
 ### Linux
 
-```bash
-curl -LO https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-unknown-linux-gnu.tar.gz
-tar -xzf cosmochlore-x86_64-unknown-linux-gnu.tar.gz
-mkdir -p ~/.local/bin
-mv cosmochlore ~/.local/bin/
-chmod +x ~/.local/bin/cosmochlore
-```
-
-Many distributions already include `~/.local/bin` in `PATH`. If `cosmochlore --version` is not found, add it to your shell configuration (`~/.bashrc` for bash, `~/.zshrc` for zsh) and reload:
-
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-To install for all users instead, move the binary to `/usr/local/bin` with `sudo mv cosmochlore /usr/local/bin/`.
+Extract the archive, move `cosmochlore` to `~/.local/bin` and make sure that folder is in your `PATH`. To install for all users instead, move the binary to `/usr/local/bin` with `sudo mv cosmochlore /usr/local/bin/`.
 
 > [!note]
 > The Linux binary is built against glibc. If you are on a musl-based distribution (such as Alpine) or another architecture, [[#Build from source|build from source]].
+
+### Installation scripts
+
+The scripts below download the latest release, install the binary and add its folder to your `PATH`. Running them again replaces an older install.
+
+#### Windows (PowerShell)
+
+<a href="scripts/install-cosmochlore.ps1" download>Download</a> `install-cosmochlore.ps1` and run it. If PowerShell refuses to run it, use `powershell -ExecutionPolicy Bypass -File .\install-cosmochlore.ps1` or run as administrator.
+
+> [!example]- Windows (PowerShell)
+>
+> The script installs cosmochlore.exe into %APPDATA%\Local\Programs\cosmochlore
+> 
+> ```powershell
+> $dir = "$env:LOCALAPPDATA\Programs\cosmochlore"
+> New-Item -ItemType Directory -Force $dir | Out-Null
+> $tmp = Join-Path $env:TEMP "cosmochlore-install"
+> Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+> New-Item -ItemType Directory $tmp | Out-Null
+> Invoke-WebRequest https://github.com/Yluro/cosmochlore/releases/latest/download/cosmochlore-x86_64-pc-windows-msvc.zip -OutFile "$tmp\cosmochlore.zip"
+> Expand-Archive "$tmp\cosmochlore.zip" -DestinationPath $tmp
+> Copy-Item "$tmp\cosmochlore.exe" $dir -Force   # replaces an older install, if any
+> Remove-Item $tmp -Recurse -Force
+>
+> $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+> $entries = $userPath -split ";" | Where-Object { $_ }
+> if ($entries -notcontains $dir) {
+>     [Environment]::SetEnvironmentVariable("Path", (($entries + $dir) -join ";"), "User")
+> }
+> ```
+
+#### macOS
+
+<a href="scripts/install-cosmochlore-macos.sh" download>Download</a> `install-cosmochlore-macos.sh` and run `bash install-cosmochlore-macos.sh`.
+
+> [!example]- MacOS (bash)
+>
+> The script picks the archive for your Mac (Apple Silicon or Intel), installs `cosmochlore` into `~/.local/bin` and adds that folder to your `PATH` in `~/.zshrc`.
+>
+> ```bash
+> #!/usr/bin/env bash
+> set -euo pipefail
+>
+> # aarch64 for Apple Silicon, x86_64 for Intel
+> case "$(uname -m)" in
+>     arm64) arch=aarch64 ;;
+>     x86_64) arch=x86_64 ;;
+>     *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+> esac
+> archive="cosmochlore-$arch-apple-darwin.tar.gz"
+> dir="$HOME/.local/bin"
+>
+> tmp="$(mktemp -d)"
+> trap 'rm -rf "$tmp"' EXIT
+> curl -fsSL "https://github.com/Yluro/cosmochlore/releases/latest/download/$archive" -o "$tmp/$archive"
+> tar -xzf "$tmp/$archive" -C "$tmp"
+> mkdir -p "$dir"
+> mv -f "$tmp/cosmochlore" "$dir/"   # replaces an older install, if any
+> chmod +x "$dir/cosmochlore"
+>
+> # Add ~/.local/bin to PATH in ~/.zshrc (zsh is the default shell on macOS)
+> case ":$PATH:" in
+>     *":$dir:"*) ;;
+>     *) echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" ;;
+> esac
+>
+> echo "Installed cosmochlore to $dir. Open a new terminal to use it."
+> ```
+
+#### Linux
+
+<a href="scripts/install-cosmochlore-linux.sh" download>Download</a> `install-cosmochlore-linux.sh` and run `bash install-cosmochlore-linux.sh`.
+
+> [!example]- Linux (bash)
+>
+> The script installs `cosmochlore` into `~/.local/bin` and, if that folder is not in your `PATH` yet, adds it to `~/.bashrc` (or `~/.zshrc` if zsh is your shell).
+>
+> ```bash
+> #!/usr/bin/env bash
+> set -euo pipefail
+>
+> [ "$(uname -m)" = x86_64 ] || { echo "No precompiled binary for $(uname -m). Build from source instead." >&2; exit 1; }
+> archive="cosmochlore-x86_64-unknown-linux-gnu.tar.gz"
+> dir="$HOME/.local/bin"
+>
+> tmp="$(mktemp -d)"
+> trap 'rm -rf "$tmp"' EXIT
+> curl -fsSL "https://github.com/Yluro/cosmochlore/releases/latest/download/$archive" -o "$tmp/$archive"
+> tar -xzf "$tmp/$archive" -C "$tmp"
+> mkdir -p "$dir"
+> mv -f "$tmp/cosmochlore" "$dir/"   # replaces an older install, if any
+> chmod +x "$dir/cosmochlore"
+>
+> # Add ~/.local/bin to PATH in the shell configuration, if it is not there yet
+> case ":$PATH:" in
+>     *":$dir:"*) ;;
+>     *)
+>         case "${SHELL:-}" in
+>             */zsh) rc="$HOME/.zshrc" ;;
+>             *) rc="$HOME/.bashrc" ;;
+>         esac
+>         echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$rc"
+>         ;;
+> esac
+>
+> echo "Installed cosmochlore to $dir. Open a new terminal to use it."
+> ```
 
 ## Build from source
 
